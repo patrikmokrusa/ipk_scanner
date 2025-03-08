@@ -2,7 +2,7 @@
   "profiles": {
     "L4_Scanner": {
       "commandName": "Project",
-      "commandLineArgs": "-i Wi-Fi -t 80 www.vutbr.cz"
+      "commandLineArgs": "-i Wi-Fi -t 443 www.vutbr.cz"
     },
     "Profile 1": {
       "commandName": "Project",
@@ -10,7 +10,7 @@
     },
     "Profile 2": {
       "commandName": "Project",
-      "commandLineArgs": "-i Wi-Fi -t 80,443,8080 127.0.0.1"
+      "commandLineArgs": "-i"
     }
   }
 }

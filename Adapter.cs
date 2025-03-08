@@ -4,6 +4,8 @@ using System.Linq;
 using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
+using SharpPcap;
+using SharpPcap.LibPcap;
 
 namespace L4_Scanner
 {
@@ -12,27 +14,40 @@ namespace L4_Scanner
     {
         public List<string> Names;
         public List<string> Ip;
-        //public Dictionary<string, string> IpDict;
+        public List<ILiveDevice> Devices;
+        
         public Adapter()
         {
             var nameList = new List<string>();
             var ipList = new List<string>();
-            var ads = NetworkInterface.GetAllNetworkInterfaces();
-            foreach (var ad in ads)
-            {
-                nameList.Add(ad.Name);
+            var devList = new List<ILiveDevice>();
 
-                foreach (var ip in ad.GetIPProperties().UnicastAddresses)
+            var devices = CaptureDeviceList.Instance;
+            foreach (var devv in devices)
+            {
+                var dev = devv as LibPcapLiveDevice;
+                if (dev.Interface.Addresses.Count != 0)
                 {
-                    if (ip.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                    
+                    if (dev.Interface.FriendlyName == null)
                     {
-                        ipList.Add(ip.Address.ToString());
+                        nameList.Add("loopback");
+                        ipList.Add("127.0.0.1");
                     }
+                    else
+                    {
+                        nameList.Add(dev.Interface.FriendlyName);
+                        ipList.Add(dev.Interface.Addresses[0].Addr.ToString());
+                    }
+                    //Console.WriteLine(dev.Interface.Addresses[0].Addr.ToString());
+                    
+                    devList.Add(devv);
                 }
             }
 
             Names = nameList;
             Ip = ipList;
+            Devices = devList;
         }
 
         public void PrintAdapterNames()
@@ -55,6 +70,18 @@ namespace L4_Scanner
             }
         }
 
+        public ILiveDevice GetDevice(string name)
+        {
+            if (Names.Contains(name))
+            {
+                return Devices[Names.IndexOf(name)];
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         public void GetAdapterInfo()
         {
             var adapter = NetworkInterface.GetAllNetworkInterfaces();
@@ -73,6 +100,16 @@ namespace L4_Scanner
                 }
 
                 Console.WriteLine("++++++++++++++++++++++++++++++++++++++++++\n");
+            }
+        }
+
+        public void PrintDevices()
+        {
+            var devices = CaptureDeviceList.Instance;
+
+            foreach (LibPcapLiveDevice dev in devices)
+            {
+                Console.WriteLine(dev.Interface.FriendlyName);
             }
         }
     }

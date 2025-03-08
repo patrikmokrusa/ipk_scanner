@@ -2,24 +2,25 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using SharpPcap;
 
 namespace L4_Scanner.Scan;
 
-public class UdpScan(int[] portsVal, string ipVal, string adapterAdress, int wait) : Scanner(portsVal, ipVal, adapterAdress, wait)
+public class UdpScan(int[] portsVal, string ipVal, ILiveDevice device, int wait) : Scanner(portsVal, ipVal, device, wait)
 {
     public void start_scan()
     {
 
         foreach (var port in Ports)
         {
-            DnsEndPoint endPoint = new DnsEndPoint(Ip, port);
+            //DnsEndPoint endPoint = new DnsEndPoint(Ip, port);
 
-            Socket Socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-            Socket.Bind(new IPEndPoint(IPAddress.Parse(adapterAdress), 0));
+            //Socket Socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            //Socket.Bind(new IPEndPoint(IPAddress.Parse(adapterAdress), 0));
 
             try
             {
-                Socket.Connect(endPoint);
+                //Socket.Connect(endPoint);
                 Console.WriteLine($"{port}/udp open\n");
                 GetIcmpCode();
             }
@@ -29,7 +30,7 @@ public class UdpScan(int[] portsVal, string ipVal, string adapterAdress, int wai
                 Console.WriteLine(e);
 
             }
-            Socket.Dispose();
+            //Socket.Dispose();
         }
     }
 

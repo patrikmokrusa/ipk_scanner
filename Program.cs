@@ -50,7 +50,7 @@ namespace L4_Scanner
             Console.WriteLine(opts.WaitTime);
             Console.WriteLine(opts.Target);
 
-            Console.ReadLine();
+            //Console.ReadLine();
 
 
 
@@ -60,6 +60,7 @@ namespace L4_Scanner
             if (opts.Interface == null)
             {
                 //adapter.GetAdapterInfo();
+                //adapter.PrintDevices();
                 adapter.PrintAdapterNames();
                 return;
             }
@@ -72,7 +73,8 @@ namespace L4_Scanner
 
             //System.Net.Sockets.Socketlmpl.DefaultConnectTimeout = opts.WaitTime;
 
-            var tcpScan = new TcpScan(TcpPortList.ToArray(), opts.Target, adapter.GetAdapterIp(opts.Interface), opts.WaitTime);
+            Console.WriteLine("Starting scan ...");
+            var tcpScan = new TcpScan(TcpPortList.ToArray(), opts.Target, adapter.GetDevice(opts.Interface), opts.WaitTime, adapter.GetAdapterIp(opts.Interface));
             tcpScan.start_scan();
 
             //var udpScan = new UdpScan(UdpPortList.ToArray(), opts.Target, adapter.GetAdapterIp(opts.Interface), opts.WaitTime);
